@@ -1,0 +1,417 @@
+/* ============================================================
+   E3 PERFORM — PLANOS CSS
+   ============================================================ */
+
+/* ── PAGE HERO ── */
+.page-hero {
+  padding: 160px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 80% at 50% 0%, rgba(0,191,255,0.08) 0%, transparent 70%),
+    linear-gradient(180deg, var(--black-soft) 0%, var(--black-deep) 100%);
+}
+
+.page-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,191,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,191,255,0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.page-hero-title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  margin-bottom: 1rem;
+}
+
+.page-hero-content p {
+  font-size: 1.1rem;
+  color: var(--gray);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ── PLAN MODEL ── */
+.plan-model {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  background: var(--blue-faint);
+  border: 1px solid rgba(0,191,255,0.2);
+  border-radius: var(--radius);
+  padding: 1.8rem 2rem;
+}
+
+.plan-model-icon {
+  font-size: 1.5rem;
+  color: var(--blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.plan-model h3 {
+  font-family: var(--font-cond);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.plan-model p {
+  font-size: 0.92rem;
+  color: var(--gray-light);
+  line-height: 1.65;
+}
+
+.plan-model p strong { color: var(--blue); }
+
+/* ── TOGGLE ── */
+.unit-toggle {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.unit-btn {
+  font-family: var(--font-cond);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.6rem;
+  border: 1px solid var(--black-border);
+  background: transparent;
+  color: var(--gray);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.unit-btn:hover { border-color: rgba(0,191,255,0.3); color: var(--gray-light); }
+.unit-btn.active { background: var(--blue-faint); border-color: rgba(0,191,255,0.4); color: var(--blue); }
+
+/* ── PLANS GRID ── */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.plan-card {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: 6px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-card:hover {
+  border-color: rgba(0,191,255,0.2);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.plan-featured {
+  border-color: rgba(0,191,255,0.35);
+  background: linear-gradient(160deg, var(--black-card) 0%, rgba(0,30,50,0.8) 100%);
+  box-shadow: 0 0 40px var(--blue-glow);
+}
+
+.plan-featured::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+}
+
+.plan-featured:hover {
+  box-shadow: 0 20px 70px var(--blue-glow), 0 0 40px var(--blue-glow);
+}
+
+.plan-badge-wrap {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.plan-header { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.plan-days {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  color: var(--blue);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.plan-name {
+  font-family: var(--font-cond);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.plan-desc { font-size: 0.84rem; color: var(--gray); line-height: 1.55; }
+
+.plan-price-wrap { display: flex; flex-direction: column; gap: 0.2rem; }
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.plan-currency {
+  font-family: var(--font-cond);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gray-light);
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.plan-value {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--white);
+  line-height: 1;
+}
+
+.plan-period {
+  font-family: var(--font-cond);
+  font-size: 0.85rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+}
+
+.plan-per-session {
+  font-family: var(--font-cond);
+  font-size: 0.8rem;
+  color: var(--blue);
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.87rem;
+  color: var(--gray-light);
+}
+
+.plan-features li i {
+  font-size: 0.8rem;
+  color: var(--blue);
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+
+.plan-feat-off { opacity: 0.35; }
+.plan-feat-off i { color: var(--gray) !important; }
+
+/* ── ADDON ── */
+.addon-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  transition: var(--transition);
+}
+
+.addon-card:hover { border-color: rgba(0,191,255,0.2); }
+
+.addon-icon {
+  width: 50px; height: 50px;
+  background: var(--blue-faint);
+  border: 1px solid rgba(0,191,255,0.2);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.addon-info { flex: 1; }
+
+.addon-info h4 {
+  font-family: var(--font-cond);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.addon-info p { font-size: 0.85rem; color: var(--gray); }
+
+.addon-price {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.addon-price span {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--blue);
+}
+
+.addon-price span small {
+  font-family: var(--font-cond);
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.btn-sm { padding: 0.5rem 1.2rem; font-size: 0.8rem; clip-path: none; border-radius: 3px; }
+
+/* ── COMPARE TABLE ── */
+.compare-table { overflow-x: auto; }
+
+.compare-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.compare-table th, .compare-table td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--black-border);
+}
+
+.compare-table th {
+  font-family: var(--font-cond);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  background: var(--black-card);
+}
+
+.th-e3 { color: var(--blue) !important; display: flex; align-items: center; gap: 0.5rem; }
+
+.compare-table td:first-child { color: var(--gray-light); }
+
+.compare-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+.td-yes { color: var(--blue); display: flex; align-items: center; gap: 0.5rem; }
+.td-no  { color: rgba(255,80,80,0.7); }
+.td-mid { color: #ffd600; }
+
+/* ── FAQ ── */
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.faq-item {
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--black-card);
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--white);
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s;
+}
+
+.faq-q:hover { color: var(--blue); }
+.faq-q i { font-size: 0.8rem; color: var(--blue); transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.faq-item.open .faq-a { max-height: 200px; }
+
+.faq-a p {
+  padding: 0 1.5rem 1.2rem;
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* CTA (shared with home) */
+.cta-section { background: var(--black-soft); }
+.cta-inner { text-align: center; max-width: 620px; margin: 0 auto; position: relative; }
+.cta-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 400px; height: 200px; background: var(--blue); border-radius: 50%; filter: blur(100px); opacity: 0.06; pointer-events: none; }
+.cta-title { font-size: clamp(2.5rem,4vw,4rem); margin-bottom: 1rem; }
+.cta-inner p { font-size: 1rem; color: var(--gray); max-width: 440px; margin: 0 auto 2.5rem; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .plans-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .plans-grid { grid-template-columns: 1fr; }
+  .addon-card { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .compare-table th, .compare-table td { padding: 0.8rem 1rem; font-size: 0.82rem; }
+}
